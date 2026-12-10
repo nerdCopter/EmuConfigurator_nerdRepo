@@ -59,13 +59,19 @@ TABS.gps.initialize = function (callback) {
             $('.GPS_info td.sats').text(GPS_DATA.numSat);
             $('.GPS_info td.distToHome').text(GPS_DATA.distanceToHome + ' m');
 
+            // chn carries the u-blox gnssId; svid repeats per constellation, so both identify a satellite
+            var GNSS_LETTERS = ['G', 'S', 'E', 'B', 'I', 'Q', 'R', 'N'];
+            function constellationLetter(gnssId) {
+                return GNSS_LETTERS[gnssId] || '?';
+            }
+
             // Update GPS Signal Strengths
             var e_ss_table = $('div.GPS_signal_strength table tr:not(.titles)');
 
             for (var i = 0; i < GPS_DATA.chn.length; i++) {
                 var row = e_ss_table.eq(i);
 
-                $('td', row).eq(0).text(GPS_DATA.svid[i]);
+                $('td', row).eq(0).text(constellationLetter(GPS_DATA.chn[i]) + GPS_DATA.svid[i]);
                 $('td', row).eq(1).text(GPS_DATA.quality[i]);
                 $('td', row).eq(2).find('progress').val(GPS_DATA.cno[i]);
             }
